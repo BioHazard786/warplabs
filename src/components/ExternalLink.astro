@@ -1,23 +1,32 @@
 ---
-import type { HTMLAttributes } from "astro/types";
 import Arrow from "@/icons/external-link.svg";
 import Github from "@/icons/github.svg";
+import type { HTMLAttributes } from "astro/types";
 
-// Every outside link: an arrow after it, and the GitHub mark before it when it goes there.
-type Props = HTMLAttributes<"a"> & { href: string };
-const { href, ...rest } = Astro.props;
-const icon = "size-3.5 shrink-0";
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  useIcons?: boolean;
+}
+
+const { href, useIcons = true, class: className, ...rest } = Astro.props;
+
 const isGithub = new URL(href).host === "github.com";
+const showGithubIcon = useIcons && isGithub;
+const showArrowIcon = useIcons && !isGithub;
+const iconClass = "size-3.5 shrink-0";
 ---
 
 <a
-  class="hover:text-foreground inline-flex items-center gap-1 align-bottom underline underline-offset-4 transition-colors duration-300"
+  class:list={[
+    "inline-flex items-center gap-1 align-bottom underline underline-offset-4 transition-colors duration-300 hover:text-foreground",
+    className,
+  ]}
   href={href}
   rel="noopener noreferrer"
   target="_blank"
   {...rest}
 >
-  {isGithub && <Github aria-hidden="true" class={icon} />}
+  {showGithubIcon && <Github aria-hidden="true" class={iconClass} />}
   <slot />
-  {!isGithub && <Arrow aria-hidden="true" class={icon} />}
+  {showArrowIcon && <Arrow aria-hidden="true" class={iconClass} />}
 </a>
