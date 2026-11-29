@@ -1,0 +1,48 @@
+[
+  {
+    "id": "warpdrop",
+    "name": "Warpdrop",
+    "job": "Send files to another device",
+    "blurb": "Device to device, encrypted end to end. Like AirDrop, without the cloud or the walled garden.",
+    "url": "https://drop.warplabs.info",
+    "repo": "https://github.com/BioHazard786/warpdrop"
+  },
+  {
+    "id": "warpstash",
+    "name": "Warpstash",
+    "job": "Share a file with a link",
+    "blurb": "Temporary file hosting with expiry, burn-after-reading and optional passwords.",
+    "url": "https://stash.warplabs.info",
+    "repo": "https://github.com/BioHazard786/warpstash"
+  },
+  {
+    "id": "warpvault",
+    "name": "Warpvault",
+    "job": "Send a secret once",
+    "blurb": "Zero-knowledge secret sharing. Your browser encrypts it, so the server never sees the plaintext.",
+    "url": "https://vault.warplabs.info",
+    "repo": "https://github.com/BioHazard786/warpvault"
+  },
+  {
+    "id": "warpkey",
+    "name": "Warpkey",
+    "job": "Keep your team's credentials",
+    "blurb": "Credential vault for small teams: logins, API keys and SSH keys by project, with every reveal audited.",
+    "repo": "https://github.com/BioHazard786/warpkey"
+  },
+  {
+    "id": "warppulse",
+    "name": "Warppulse",
+    "job": "Know when something is down",
+    "blurb": "Uptime monitoring with status pages, incidents and alerts for every client.",
+    "repo": "https://github.com/BioHazard786/warppulse"
+  },
+  {
+    "id": "warptv",
+    "name": "Warptv",
+    "job": "Watch live TV",
+    "blurb": "30,000+ free live TV channels in a fast, local-first app with a retro handheld look.",
+    "url": "https://tv.warplabs.info",
+    "repo": "https://github.com/BioHazard786/warptv"
+  }
+]

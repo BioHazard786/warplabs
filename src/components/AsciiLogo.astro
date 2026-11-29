@@ -1,0 +1,52 @@
+---
+// "ANSI Shadow" glyphs, 6 rows each, same set as the other Warp tools.
+const GLYPHS: Record<string, string[]> = {
+  A: [" █████╗ ", "██╔══██╗", "███████║", "██╔══██║", "██║  ██║", "╚═╝  ╚═╝"],
+  B: ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔══██╗", "██████╔╝", "╚═════╝ "],
+  L: ["██╗     ", "██║     ", "██║     ", "██║     ", "███████╗", "╚══════╝"],
+  P: ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔═══╝ ", "██║     ", "╚═╝     "],
+  R: ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔══██╗", "██║  ██║", "╚═╝  ╚═╝"],
+  S: ["███████╗", "██╔════╝", "███████╗", "╚════██║", "███████║", "╚══════╝"],
+  W: ["██╗    ██╗", "██║    ██║", "██║ █╗ ██║", "██║███╗██║", "╚███╔███╔╝", " ╚══╝╚══╝ "],
+};
+const shadow = Array.from({ length: 6 }, (_, row) =>
+  [..."WARPLABS"].map((c) => GLYPHS[c][row]).join(""),
+).join("\n");
+// The solid layer is the shadow with every box-drawing character blanked.
+const solid = shadow.replaceAll(/[^█\n]/gu, " ");
+---
+
+<div aria-label="Warplabs" class="relative max-w-full overflow-hidden" role="img">
+  <pre aria-hidden="true" class="ascii-wordmark text-muted-foreground" set:text={shadow} />
+  <pre
+    aria-hidden="true"
+    class="ascii-wordmark text-foreground absolute top-0 left-0"
+    data-solid
+    set:text={solid}
+  />
+</div>
+
+{/* Inline so it runs before first paint. Without JavaScript the finished wordmark simply shows. */}
+<script is:inline>
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = document.querySelector("[data-solid]");
+    const text = el.textContent;
+    const cursor = document.createElement("span");
+    cursor.className =
+      "bg-muted-foreground/80 ml-px inline-block h-lh w-2 animate-pulse align-middle";
+    el.textContent = "";
+    setTimeout(() => {
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(Math.max(now - start, 0) / 450, 1);
+        el.textContent = text.slice(0, Math.floor((1 - (1 - t) ** 3) * text.length));
+        if (t < 1) {
+          el.append(cursor);
+          requestAnimationFrame(tick);
+        }
+      };
+      requestAnimationFrame(tick);
+    }, 100);
+  })();
+</script>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  aside?: string;
+}
+const { title, aside } = Astro.props;
+---
+
+<section class="flex min-w-0 flex-col gap-3">
+  <div class="text-muted-foreground flex items-center justify-between gap-3 border-b pb-2 font-mono text-xs">
+    <h2 class="tracking-wider uppercase">{title}</h2>
+    {aside && <span class="tabular-nums">{aside}</span>}
+  </div>
+  <slot />
+</section>
