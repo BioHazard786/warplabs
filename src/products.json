@@ -4,6 +4,13 @@
     "name": "Warpdrop",
     "job": "Send files to another device",
     "blurb": "Device to device, encrypted end to end. Like AirDrop, without the cloud or the walled garden.",
+    "platforms": [
+      "web",
+      "cli",
+      "android",
+      "windows",
+      "linux"
+    ],
     "url": "https://drop.warplabs.info",
     "repo": "https://github.com/BioHazard786/warpdrop"
   },
@@ -12,6 +19,10 @@
     "name": "Warpstash",
     "job": "Share a file with a link",
     "blurb": "Temporary file hosting with expiry, burn-after-reading and optional passwords.",
+    "platforms": [
+      "web",
+      "cli"
+    ],
     "url": "https://stash.warplabs.info",
     "repo": "https://github.com/BioHazard786/warpstash"
   },
@@ -20,6 +31,10 @@
     "name": "Warpvault",
     "job": "Send a secret once",
     "blurb": "Zero-knowledge secret sharing. Your browser encrypts it, so the server never sees the plaintext.",
+    "platforms": [
+      "web",
+      "cli"
+    ],
     "url": "https://vault.warplabs.info",
     "repo": "https://github.com/BioHazard786/warpvault"
   },
@@ -28,6 +43,9 @@
     "name": "Warpkey",
     "job": "Keep your team's credentials",
     "blurb": "Credential vault for small teams: logins, API keys and SSH keys by project, with every reveal audited.",
+    "platforms": [
+      "web"
+    ],
     "repo": "https://github.com/BioHazard786/warpkey"
   },
   {
@@ -35,6 +53,10 @@
     "name": "Warppulse",
     "job": "Know when something is down",
     "blurb": "Uptime monitoring with status pages, incidents and alerts for every client.",
+    "platforms": [
+      "web",
+      "cli"
+    ],
     "repo": "https://github.com/BioHazard786/warppulse"
   },
   {
@@ -42,6 +64,10 @@
     "name": "Warptv",
     "job": "Watch live TV",
     "blurb": "30,000+ free live TV channels in a fast, local-first app with a retro handheld look.",
+    "platforms": [
+      "web",
+      "stremio"
+    ],
     "url": "https://tv.warplabs.info",
     "repo": "https://github.com/BioHazard786/warptv"
   }

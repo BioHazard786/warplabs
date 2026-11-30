@@ -3,8 +3,17 @@ import { getCollection } from "astro:content";
 import ExternalLink from "@/components/ExternalLink.astro";
 import Hero from "@/components/Hero.astro";
 import Section from "@/components/Section.astro";
+import Android from "@/icons/android.svg";
+import Cli from "@/icons/cli.svg";
+import Linux from "@/icons/linux.svg";
+import Macos from "@/icons/macos.svg";
+import Stremio from "@/icons/stremio.svg";
+import Web from "@/icons/web.svg";
+import Windows from "@/icons/windows.svg";
 import Base from "@/layouts/Base.astro";
 import order from "@/products.json";
+
+const platformIcons = { web: Web, cli: Cli, android: Android, windows: Windows, linux: Linux, macos: Macos, stremio: Stremio };
 
 // Collections come back sorted by id; the file's own order is the one to show.
 const entries = await getCollection("products");
@@ -33,12 +42,24 @@ const products = order.map(({ id }) => entries.find((e) => e.id === id)!);
               <h3 class="font-serif text-xl tracking-tight text-balance">{data.job}</h3>
               <p class="text-muted-foreground text-sm leading-relaxed text-pretty">{data.blurb}</p>
             </div>
-            <p class="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
-              {data.url && <ExternalLink href={data.url}>{new URL(data.url).host}</ExternalLink>}
-              <ExternalLink aria-label={`${data.name} source code`} href={data.repo}>
-                source
-              </ExternalLink>
-            </p>
+            <div class="text-muted-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs">
+              <p class="flex flex-wrap gap-x-4 gap-y-1">
+                {data.url && <ExternalLink href={data.url}>{new URL(data.url).host}</ExternalLink>}
+                <ExternalLink aria-label={`${data.name} source code`} href={data.repo}>
+                  source
+                </ExternalLink>
+              </p>
+              <ul aria-label="Platforms" class="flex gap-2">
+                {data.platforms.map((p) => {
+                  const Icon = platformIcons[p];
+                  return (
+                    <li title={p}>
+                      <Icon aria-label={p} class="size-4" role="img" />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </li>
         ))
       }

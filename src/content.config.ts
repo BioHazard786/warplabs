@@ -9,6 +9,7 @@ const products = defineCollection({
     name: z.string().min(1),
     job: z.string().min(1),
     blurb: z.string().min(1),
+    platforms: z.array(z.enum(["web", "cli", "android", "windows", "linux", "macos", "stremio"])).min(1),
     url: z.url().startsWith("https://").optional(),
     repo: z.url().startsWith("https://"),
   }),
