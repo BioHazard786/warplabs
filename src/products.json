@@ -33,10 +33,22 @@
     "blurb": "Zero-knowledge secret sharing. Your browser encrypts it, so the server never sees the plaintext.",
     "platforms": [
       "web",
-      "cli"
+      "cli",
+      "android"
     ],
     "url": "https://vault.warplabs.info",
     "repo": "https://github.com/BioHazard786/warpvault"
+  },
+  {
+    "id": "warppdf",
+    "name": "Warppdf",
+    "job": "Edit a PDF",
+    "blurb": "Merge, split, compress, convert and protect PDFs in your browser. Your files never leave the tab.",
+    "platforms": [
+      "web"
+    ],
+    "url": "https://pdf.warplabs.info",
+    "repo": "https://github.com/BioHazard786/warppdf"
   },
   {
     "id": "warpkey",
@@ -44,7 +56,8 @@
     "job": "Keep your team's credentials",
     "blurb": "Credential vault for small teams: logins, API keys and SSH keys by project, with every reveal audited.",
     "platforms": [
-      "web"
+      "web",
+      "android"
     ],
     "repo": "https://github.com/BioHazard786/warpkey"
   },
@@ -58,6 +71,17 @@
       "cli"
     ],
     "repo": "https://github.com/BioHazard786/warppulse"
+  },
+  {
+    "id": "warpdock",
+    "name": "Warpdock",
+    "job": "Deploy without breaking things",
+    "blurb": "Docker Compose manager for client servers. A bad deploy rolls itself back, data included.",
+    "platforms": [
+      "web",
+      "cli"
+    ],
+    "repo": "https://github.com/BioHazard786/warpdock"
   },
   {
     "id": "warptv",
